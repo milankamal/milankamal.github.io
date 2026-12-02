@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>时装秀走秀视频_高清秀场直击_原创时尚影像平台</title>
+<meta name="description" content="秀幕T台是专注时装秀走秀视频的原创时尚影像平台，提供高清秀场直击、设计师访谈与幕后纪实，打造值得信赖的时尚内容生态。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317121f'/%3E%3Cpath d='M18 46 L32 16 L46 46 Z' fill='none' stroke='%23e8c07d' stroke-width='3'/%3E%3Ccircle cx='32' cy='38' r='4' fill='%23d9605a'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#17121f;
+  --ink-2:#241d31;
+  --paper:#f4f0ea;
+  --paper-2:#ebe4db;
+  --gold:#c9a05a;
+  --gold-soft:#e8c07d;
+  --rose:#b8423f;
+  --rose-soft:#d9605a;
+  --muted:#6d6472;
+  --line:#d8cfc2;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(23,18,31,.10);
+  --header-h:108px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul{list-style:none}
+[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
+
+/* ===== 吸顶公告条 + 页头 ===== */
+.stick-wrap{
+  position:sticky;top:0;z-index:120;
+}
+.notice-bar{
+  background:var(--ink);
+  color:var(--gold-soft);
+  font-size:13px;
+  letter-spacing:.3px;
+  padding:8px 16px;
+  display:flex;gap:14px;align-items:center;justify-content:center;
+  flex-wrap:wrap;
+  border-bottom:1px solid rgba(232,192,125,.22);
+}
+.notice-bar .tag{
+  background:var(--rose);color:#fff;font-size:11px;padding:1px 8px;border-radius:20px;letter-spacing:1px;
+}
+.notice-bar .items{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+.notice-bar .items span{white-space:nowrap;opacity:.94}
+.notice-bar .items span b{color:#fff;font-weight:600}
+
+.site-header{
+  background:rgba(244,240,234,.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 4px 18px rgba(23,18,31,.05);
+}
+.header-inner{
+  max-width:1200px;margin:0 auto;padding:0 24px;
+  height:74px;display:flex;align-items:center;gap:20px;
+}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-mark{
+  width:38px;height:38px;border-radius:10px;background:var(--ink);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.logo-mark svg{width:22px;height:22px}
+.logo-txt{font-size:19px;font-weight:800;letter-spacing:2px}
+.logo-txt em{font-style:normal;color:var(--rose);font-size:12px;letter-spacing:1px;display:block;font-weight:500;line-height:1.1;margin-top:-2px}
+
+.nav{display:flex;gap:4px;margin-left:8px;flex:1;flex-wrap:wrap}
+.nav a{
+  font-size:14px;padding:7px 12px;border-radius:8px;color:var(--muted);
+  transition:.22s;white-space:nowrap;
+}
+.nav a:hover{background:var(--paper-2);color:var(--ink)}
+
+.search-box{
+  display:flex;align-items:center;gap:6px;background:#fff;
+  border:1px solid var(--line);border-radius:30px;padding:5px 6px 5px 14px;
+  min-width:190px;transition:.25s;
+}
+.search-box:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,160,90,.16)}
+.search-box input{
+  border:none;outline:none;background:transparent;font-size:13.5px;width:100%;color:var(--ink);
+}
+.search-box button{
+  background:var(--ink);color:var(--gold-soft);width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;font-size:14px;flex-shrink:0;transition:.2s;
+}
+.search-box button:hover{background:var(--rose)}
+
+.burger{
+  display:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);
+  background:#fff;place-items:center;flex-shrink:0;
+}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);position:relative}
+.burger span::before,.burger span::after{
+  content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);transition:.25s;
+}
+.burger span::before{top:-6px}
+.burger span::after{top:6px}
+
+.search-feedback{
+  max-width:1200px;margin:0 auto;padding:0 24px;font-size:13px;color:var(--rose);
+  height:0;overflow:hidden;transition:.3s;
+}
+.search-feedback.show{height:26px;padding-top:4px}
+
+/* ===== 通用 ===== */
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.section{padding:64px 0}
+.section-head{margin-bottom:32px;max-width:760px}
+.eyebrow{
+  font-size:12px;letter-spacing:3px;color:var(--rose);font-weight:700;margin-bottom:10px;
+  display:flex;align-items:center;gap:9px;
+}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--rose)}
+h2{font-size:clamp(24px,3.2vw,34px);font-weight:800;letter-spacing:.5px;line-height:1.3}
+h2 .hl{color:var(--rose)}
+.lead{color:var(--muted);font-size:15px;margin-top:12px}
+h3{font-size:18px;font-weight:700;line-height:1.45}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;
+  padding:11px 22px;border-radius:30px;transition:.25s;border:1px solid transparent;
+}
+.btn-primary{background:var(--ink);color:var(--gold-soft)}
+.btn-primary:hover{background:var(--rose);color:#fff;transform:translateY(-2px)}
+.btn-ghost{border-color:var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--gold-soft)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:var(--gold-soft);transform:translateY(-2px)}
+.tagline{font-size:12px;padding:2px 10px;border-radius:20px;background:var(--paper-2);color:var(--muted);display:inline-block}
+.meta{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.meta b{color:var(--ink-2);font-weight:600}
+
+/* ===== 首屏 5:5 大幅图文 ===== */
+.hero{padding:54px 0 20px;position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;top:-90px;right:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,160,90,.20),transparent 68%);pointer-events:none;
+}
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:52px;align-items:center;
+}
+.hero-copy .brand-badge{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:1.5px;
+  color:var(--ink-2);border:1px solid var(--line);border-radius:30px;padding:5px 14px;background:#fff;
+  margin-bottom:20px;
+}
+.hero-copy .brand-badge i{width:7px;height:7px;border-radius:50%;background:var(--rose);display:inline-block}
+h1{
+  font-size:clamp(32px,4.6vw,52px);font-weight:900;line-height:1.16;letter-spacing:1px;
+}
+h1 .line2{display:block;color:var(--rose);font-size:.72em;letter-spacing:4px;margin-top:6px;font-weight:800}
+.hero-desc{color:var(--muted);font-size:15.5px;margin:20px 0 6px;max-width:520px}
+.hero-desc strong{color:var(--ink);font-weight:600}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.core-stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px;
+  padding-top:26px;border-top:1px solid var(--line);
+}
+.core-stats .num{font-size:clamp(22px,2.6vw,30px);font-weight:900;color:var(--ink);letter-spacing:.5px}
+.core-stats .num em{font-style:normal;font-size:.5em;color:var(--rose);margin-left:2px}
+.core-stats .lb{font-size:12.5px;color:var(--muted);margin-top:2px}
+
+.hero-visual{position:relative}
+.hero-fig{
+  border-radius:22px;overflow:hidden;aspect-ratio:5/5.3;box-shadow:var(--shadow);
+  border:1px solid rgba(23,18,31,.08);
+}
+.hero-fig img{width:100%;height:100%;object-fit:cover}
+.hero-float{
+  position:absolute;left:-18px;bottom:26px;background:#fff;border-radius:14px;
+  padding:13px 18px;box-shadow:var(--shadow);border:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;max-width:78%;
+}
+.hero-float .play{
+  width:42px;height:42px;border-radius:50%;background:var(--rose);display:grid;place-items:center;flex-shrink:0;
+  color:#fff;font-size:15px;
+}
+.hero-float .t1{font-size:13.5px;font-weight:700;line-height:1.3}
+.hero-float .t2{font-size:11.5px;color:var(--muted)}
+
+/* ===== 视频区：一幅重点大图 + 文字列表 ===== */
+.feature-block{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:34px;margin-bottom:14px;
+}
+.spotlight{
+  background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--shadow);display:flex;flex-direction:column;
+}
+.spotlight .thumb{aspect-ratio:16/9;position:relative;overflow:hidden}
+.spotlight .thumb img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.spotlight:hover .thumb img{transform:scale(1.04)}
+.spotlight .thumb .play-badge{
+  position:absolute;inset:0;margin:auto;width:62px;height:62px;border-radius:50%;
+  background:rgba(23,18,31,.55);backdrop-filter:blur(3px);color:#fff;display:grid;place-items:center;
+  font-size:20px;border:1px solid rgba(255,255,255,.4);
+}
+.spotlight .thumb .live-tag{
+  position:absolute;top:12px;left:12px;background:var(--rose);color:#fff;font-size:11px;
+  letter-spacing:1px;padding:3px 10px;border-radius:20px;
+}
+.spotlight-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px}
+.spotlight-body h3{font-size:20px}
+.spotlight-body p{font-size:13.5px;color:var(--muted)}
+.tag-row{display:flex;gap:7px;flex-wrap:wrap}
+.tag-row .tagline{background:rgba(184,66,63,.09);color:var(--rose)}
+
+.v-list{display:flex;flex-direction:column;gap:0;background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}
+.v-item{
+  display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:14px;padding:17px 20px;
+  border-bottom:1px solid var(--line);align-items:center;transition:.22s;
+}
+.v-item:last-child{border-bottom:none}
+.v-item:hover{background:var(--paper-2)}
+.v-item .idx{font-size:19px;font-weight:900;color:var(--gold);font-family:Georgia,serif}
+.v-item .v-title{font-size:14.5px;font-weight:700;line-height:1.4}
+.v-item .v-sub{font-size:12px;color:var(--muted);margin-top:3px;display:flex;gap:9px;flex-wrap:wrap}
+.v-item .v-actions{display:flex;gap:6px;align-items:center}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);
+  padding:5px 9px;border-radius:20px;border:1px solid var(--line);background:#fff;transition:.2s;
+}
+.icon-btn:hover{border-color:var(--rose);color:var(--rose)}
+.icon-btn.liked{color:var(--rose);border-color:var(--rose);background:rgba(184,66,63,.07)}
+.icon-btn.saved{color:var(--gold);border-color:var(--gold);background:rgba(201,160,90,.10)}
+
+/* ===== 关键词解析 深度解析 ===== */
+.explain{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.explain-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:44px}
+.explain-body p{font-size:14.5px;color:#3c3446;margin-bottom:14px}
+.explain-body p strong{color:var(--ink)}
+.explain-body h3{margin:22px 0 8px;color:var(--ink)}
+.explain-body h3:first-child{margin-top:0}
+.side-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  box-shadow:var(--shadow);margin-bottom:18px;
+}
+.side-card h4{font-size:14px;letter-spacing:1px;margin-bottom:12px;color:var(--ink)}
+.side-card ul{display:flex;flex-direction:column;gap:10px}
+.side-card li{font-size:13px;color:var(--muted);display:flex;gap:9px;align-items:flex-start}
+.side-card li b{color:var(--rose);font-size:13px;flex-shrink:0}
+.side-fig{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10}
+.side-fig img{width:100%;height:100%;object-fit:cover}
+
+/* ===== 专题 ===== */
+.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.topic-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+  display:flex;flex-direction:column;gap:14px;transition:.28s;position:relative;overflow:hidden;
+}
+.topic-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--gold)}
+.topic-card .status{
+  font-size:11px;letter-spacing:1px;padding:3px 10px;border-radius:20px;
+  background:rgba(201,160,90,.16);color:#8c6a26;align-self:flex-start;
+}
+.topic-card .status.done{background:rgba(45,106,79,.12);color:#2d6a4f}
+.topic-card h3{font-size:17px}
+.topic-card .desc{font-size:13px;color:var(--muted)}
+.topic-card ol{display:flex;flex-direction:column;gap:8px;padding-left:0}
+.topic-card ol li{font-size:12.8px;color:#3c3446;display:flex;gap:8px;align-items:baseline}
+.topic-card ol li::before{content:counter(li,decimal-leading-zero);counter-increment:li;color:var(--gold);font-weight:800;font-size:11px;font-family:Georgia,serif}
+.topic-card ol{counter-reset:li}
+
+/* ===== 创作者 双列简介 ===== */
+.creator-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.creator{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  display:grid;grid-template-columns:62px minmax(0,1fr);gap:16px;transition:.26s;
+}
+.creator:hover{box-shadow:var(--shadow);border-color:var(--gold-soft)}
+.avatar{
+  width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
+  font-size:22px;font-weight:900;color:#fff;flex-shrink:0;letter-spacing:1px;
+}
+.creator h3{font-size:16.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.creator h3 .role{font-size:11px;font-weight:500;color:var(--muted);background:var(--paper-2);padding:1px 8px;border-radius:20px}
+.creator .numrow{display:flex;gap:16px;margin:7px 0 9px;font-size:12px;color:var(--muted)}
+.creator .numrow b{color:var(--ink);font-weight:800}
+.creator .bio{font-size:12.8px;color:#4a4254;line-height:1.7}
+.creator .more{font-size:12px;color:var(--rose);margin-top:9px;display:inline-flex;gap:5px;align-items:center}
+
+/* ===== 评论 双列短评 ===== */
+.comment-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cmt{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;
+  display:flex;flex-direction:column;gap:9px;
+}
+.cmt-top{display:flex;align-items:center;gap:10px}
+.cmt-top .mini-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
+.cmt-top .who{font-size:13.5px;font-weight:700}
+.cmt-top .when{font-size:11.5px;color:var(--muted);margin-left:auto}
+.cmt p{font-size:13.3px;color:#4a4254}
+.cmt .stars{color:var(--gold);font-size:12px;letter-spacing:2px}
+
+/* ===== 企业动态 + FAQ ===== */
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:42px}
+.news-list{display:flex;flex-direction:column;gap:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.news-item{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:flex-start}
+.news-item:last-child{border-bottom:none}
+.news-item .date{font-size:11.5px;color:var(--gold);font-weight:800;letter-spacing:.5px;white-space:nowrap;padding-top:3px;font-family:Georgia,serif}
+.news-item .nt{font-size:14px;font-weight:700;line-height:1.45}
+.news-item .ns{font-size:12.5px;color:var(--muted);margin-top:3px}
+
+details.faq{
+  background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:11px;overflow:hidden;
+}
+details.faq summary{
+  padding:16px 20px;font-size:14.5px;font-weight:700;cursor:pointer;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;transition:.2s;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-size:19px;color:var(--gold);font-weight:400;transition:.25s}
+details.faq[open] summary::after{transform:rotate(45deg);color:var(--rose)}
+details.faq summary:hover{background:var(--paper-2)}
+details.faq .faq-body{padding:0 20px 18px;font-size:13.3px;color:var(--muted)}
+
+/* ===== 合作墙 ===== */
+.partner-wall{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
+}
+.partner{
+  background:#fff;border:1px dashed var(--line);border-radius:12px;padding:20px 14px;text-align:center;
+  transition:.24s;
+}
+.partner:hover{border-style:solid;border-color:var(--gold);background:var(--paper-2)}
+.partner .pname{font-size:14px;font-weight:800;letter-spacing:1px}
+.partner .pdesc{font-size:11.5px;color:var(--muted);margin-top:4px}
+
+/* ===== 投稿 CTA ===== */
+.cta-band{
+  background:var(--ink);color:var(--paper);border-radius:20px;padding:44px;
+  display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:30px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.cta-band::after{
+  content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,160,90,.32),transparent 70%);
+}
+.cta-band h2{color:#fff;font-size:clamp(22px,2.8vw,30px)}
+.cta-band p{font-size:13.5px;color:rgba(244,240,234,.72);margin-top:10px;max-width:560px}
+.cta-band .btns{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+
+/* ===== 页脚 ===== */
+.site-footer{background:var(--ink-2);color:rgba(244,240,234,.78);padding:52px 0 26px;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:34px;margin-bottom:34px}
+.site-footer h4{color:#fff;font-size:14px;letter-spacing:1px;margin-bottom:14px}
+.site-footer p{font-size:12.8px;line-height:1.85;color:rgba(244,240,234,.6)}
+.site-footer ul{display:flex;flex-direction:column;gap:9px}
+.site-footer ul a{font-size:12.8px;color:rgba(244,240,234,.66);transition:.2s}
+.site-footer ul a:hover{color:var(--gold-soft)}
+.footer-bottom{
+  border-top:1px solid rgba(244,240,234,.14);padding-top:20px;display:flex;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;font-size:12px;color:rgba(244,240,234,.5);
+}
+
+/* ===== Toast & 弹窗 ===== */
+#toast{
+  position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);z-index:400;
+  background:var(--ink);color:var(--gold-soft);font-size:13.5px;padding:11px 22px;border-radius:30px;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;border:1px solid rgba(232,192,125,.3);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+.modal-mask{
+  position:fixed;inset:0;background:rgba(23,18,31,.55);backdrop-filter:blur(4px);z-index:300;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:var(--paper);border-radius:18px;max-width:460px;width:100%;padding:28px;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative;animation:pop .28s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.modal h3{font-size:19px;margin-bottom:8px}
+.modal p{font-size:13.3px;color:var(--muted);margin-bottom:16px}
+.modal .field{margin-bottom:13px}
+.modal label{font-size:12.5px;font-weight:700;display:block;margin-bottom:5px;color:var(--ink-2)}
+.modal input,.modal textarea,.modal select{
+  width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 13px;font-size:13.5px;
+  font-family:inherit;background:#fff;outline:none;transition:.2s;
+}
+.modal input:focus,.modal textarea:focus,.modal select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,160,90,.15)}
+.modal .close{
+  position:absolute;top:14px;right:16px;font-size:20px;color:var(--muted);line-height:1;
+}
+.modal .close:hover{color:var(--rose)}
+
+#toTop{
+  position:fixed;right:22px;bottom:26px;width:46px;height:46px;border-radius:50%;z-index:150;
+  background:var(--ink);color:var(--gold-soft);display:grid;place-items:center;font-size:17px;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;border:1px solid rgba(232,192,125,.3);
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--rose);color:#fff}
+
+/* ===== 响应式 ===== */
+@media(max-width:960px){
+  .hero-grid,.explain-grid,.feature-block,.two-col{grid-template-columns:minmax(0,1fr)}
+  .creator-grid,.comment-wrap{grid-template-columns:minmax(0,1fr)}
+  .topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .partner-wall{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-fig{aspect-ratio:16/11}
+  .cta-band{grid-template-columns:minmax(0,1fr);padding:32px}
+  .hero-float{left:10px}
+}
+@media(max-width:760px){
+  :root{--header-h:112px}
+  .nav{
+    display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);
+    border-bottom:1px solid var(--line);padding:12px 18px 18px;flex-direction:column;gap:2px;
+    box-shadow:0 18px 24px rgba(23,18,31,.08);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:11px 12px;font-size:14.5px}
+  .burger{display:grid}
+  .header-inner{position:relative;height:64px;padding:0 18px}
+  .search-box{min-width:0;flex:1}
+  .logo-txt{font-size:17px}
+  .notice-bar{font-size:12px;gap:8px;padding:7px 12px}
+  .notice-bar .items{gap:14px}
+  .notice-bar .items span:nth-child(2),.notice-bar .items span:nth-child(3){display:none}
+  .section{padding:46px 0}
+  .topic-grid{grid-template-columns:minmax(0,1fr)}
+  .core-stats{gap:8px}
+  .v-item{grid-template-columns:34px minmax(0,1fr);row-gap:8px}
+  .v-item .v-actions{grid-column:2;justify-content:flex-start}
+  .footer-grid{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- ===== 吸顶公告 + 页头 ===== -->
+<div class="stick-wrap">
+  <div class="notice-bar">
+    <span class="tag">官方发布</span>
+    <div class="items">
+      <span><b>12.05</b> 巴黎春夏高定秀完整走秀上线</span>
+      <span><b>12.10</b> 设计师幕后纪录片首映</span>
+      <span><b>12.18</b> 新锐秀导征集报名开启</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="#top" aria-label="秀幕T台官网首页">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M14 50 L32 12 L50 50 Z" fill="none" stroke="#e8c07d" stroke-width="4"/><circle cx="32" cy="40" r="5" fill="#d9605a"/></svg>
+        </span>
+        <span class="logo-txt">秀幕T台<em>SHOWVEIL OFFICIAL</em></span>
+      </a>
+
+      <nav class="nav" id="mainNav" aria-label="主导航">
+        <a href="#top">首页</a>
+        <a href="#videos">秀场视频</a>
+        <a href="#explain">关键词解析</a>
+        <a href="#topics">专题企划</a>
+        <a href="#creators">创作者</a>
+        <a href="#voices">观众评价</a>
+        <a href="#updates">企业动态</a>
+        <a href="#faq">帮助</a>
+      </nav>
+
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="搜索秀场、设计师、品牌" aria-label="站内搜索">
+        <button id="searchBtn" aria-label="搜索">⌕</button>
+      </div>
+
+      <button class="burger" id="burger" aria-label="打开导航菜单"><span></span></button>
+    </div>
+    <div class="search-feedback" id="searchFeedback"></div>
+  </header>
+</div>
+
+<main id="top">
+
+  <!-- ===== S2 品牌首屏 ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="brand-badge"><i></i> 时装秀走秀视频 · 官方网站</span>
+          <h1>时装秀走秀视频<span class="line2">秀幕 T 台</span></h1>
+          <p class="hero-desc">
+            国内领先的时装秀走秀视频原创品牌，以<strong>高清、正版、专业</strong>的秀场影像，连接设计师、模特与每一位热爱时装的观众。作为持续运营的时尚内容生态平台，我们把每一场 T 台的真实呼吸完整保留下来。
+          </p>
+          <p class="hero-desc" style="margin-top:10px;font-size:14px">
+            从高定秀场到独立设计师首秀，从后台针脚到灯光落点，秀幕T台深耕垂直领域，为企业与创作者搭建立体的展示窗口，用影像记录时尚行业的每一次更迭。
+          </p>
+          <div class="hero-btns">
+            <a class="btn btn-primary" href="#videos">进入秀场视频库</a>
+            <a class="btn btn-ghost" href="#topics">查看专题企划</a>
+            <button class="btn btn-ghost" id="submitBtnHero">投稿走秀视频</button>
+          </div>
+          <div class="core-stats">
+            <div><div class="num">1,860<em>+</em></div><div class="lb">收录秀场走秀视频</div></div>
+            <div><div class="num">320<em>+</em></div><div class="lb">合作设计师与品牌</div></div>
+            <div><div class="num">95.6<em>万</em></div><div class="lb">月度活跃观看用户</div></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-fig">
+            <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 640'%3E%3Cdefs%3E%3ClinearGradient id='bg1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23241d31'/%3E%3Cstop offset='1' stop-color='%2317121f'/%3E%3C/linearGradient%3E%3ClinearGradient id='spot' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e8c07d' stop-opacity='.85'/%3E%3Cstop offset='1' stop-color='%23e8c07d' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='640' fill='url(%23bg1)'/%3E%3Cpath d='M150 0 L450 0 L560 640 L40 640 Z' fill='url(%23spot)' opacity='.30'/%3E%3Crect x='60' y='540' width='480' height='8' rx='4' fill='%23c9a05a' opacity='.55'/%3E%3Cg stroke='%23e8c07d' stroke-width='2' fill='none' opacity='.85'%3E%3Cpath d='M300 130 L300 200'/%3E%3C/g%3E%3Cg fill='%23d9605a'%3E%3Ccircle cx='300' cy='220' r='18'/%3E%3C/g%3E%3Cpath d='M300 240 L262 340 L300 420 L338 340 Z' fill='%23f4f0ea' opacity='.93'/%3E%3Cpath d='M300 420 L270 540 L292 540 L300 470 L308 540 L330 540 Z' fill='%23c9a05a' opacity='.8'/%3E%3Cpath d='M262 340 L220 400 L246 408 Z' fill='%23f4f0ea' opacity='.7'/%3E%3Cpath d='M338 340 L380 400 L354 408 Z' fill='%23f4f0ea' opacity='.7'/%3E%3Cg fill='%23e8c07d' opacity='.5'%3E%3Crect x='500' y='120' width='6' height='220' rx='3'/%3E%3Crect x='94' y='180' width='6' height='160' rx='3'/%3E%3C/g%3E%3Cg fill='%23f4f0ea' opacity='.16'%3E%3Ccircle cx='120' cy='90' r='3'/%3E%3Ccircle cx='480' cy='70' r='2.4'/%3E%3Ccircle cx='520' cy='410' r='2.8'/%3E%3Ccircle cx='90' cy='460' r='2.2'/%3E%3C/g%3E%3C/svg%3E" alt="深色T台聚光灯下的模特走秀剪影主视觉" width="600" height="640">
+          </div>
+          <div class="hero-float">
+            <span class="play">▶</span>
+            <div>
+              <div class="t1">巴黎春夏高定秀 · 全程直击</div>
+              <div class="t2">时长 14:26 · 4K 高清正版</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== S3 主内容入口：重点大图 + 视频列表 ===== -->
+  <section class="section" id="videos">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">SHOW REEL · 精选秀场</div>
+        <h2>本季不可错过的<span class="hl">时装秀走秀视频</span></h2>
+        <p class="lead">编辑团队从上千条素材中挑选出兼具服装张力与镜头语言的走秀片段，呈现秀场最真实的秩序与失控。</p>
+      </div>
+
+      <div class="feature-block">
+        <article class="spotlight">
+          <div class="thumb">
+            <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23b8423f'/%3E%3Cstop offset='1' stop-color='%23241d31'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='450' fill='url(%23g2)'/%3E%3Cg stroke='%23f4f0ea' stroke-width='2.4' opacity='.75' fill='none'%3E%3Cpath d='M120 400 L360 90 L600 400'/%3E%3Cpath d='M230 400 L360 230 L490 400'/%3E%3C/g%3E%3Cg fill='%23e8c07d'%3E%3Ccircle cx='360' cy='210' r='15'/%3E%3Crect x='330' y='230' width='60' height='120' rx='26'/%3E%3C/g%3E%3Cg fill='%23f4f0ea' opacity='.25'%3E%3Crect x='60' y='60' width='120' height='6' rx='3'/%3E%3Crect x='60' y='80' width='80' height='6' rx='3'/%3E%3C/g%3E%3Cg fill='%23e8c07d' opacity='.65'%3E%3Ccircle cx='660' cy='90' r='4'/%3E%3Ccircle cx='700' cy='130' r='2.6'/%3E%3Ccircle cx='620' cy='150' r='3.2'/%3E%3C/g%3E%3C/svg%3E" alt="巴黎高定秀场几何线条与模特剪影的封面" width="800" height="450" loading="lazy">
+            <span class="live-tag">本季重点</span>
+            <span class="play-badge">▶</span>
+          </div>
+          <div class="spotlight-body">
+            <div class="tag-row"><span class="tagline">高定</span><span class="tagline">全程直击</span><span class="tagline">4K</span></div>
+            <h3>巴黎春夏高定秀：十四分钟走完一整季的呼吸</h3>
+            <p>镜头贴着地面跟随模特的鞋跟，后台换装的针脚声被保留下来。93 套造型里，剪裁与面料在聚光灯下呈现出不同的光泽节奏，这是秀场视频独有的叙事方式。</p>
+            <div class="meta">
+              <span>创作者 <b>镜头里的T台</b></span><span>播放 <b>62.4万</b></span><span>点赞 <b>3.2万</b></span>
+            </div>
+            <div class="tag-row" style="margin-top:4px">
+              <button class="icon-btn js-like" data-count="32000">♡ 点赞</button>
+              <button class="icon-btn js-save">☆ 收藏</button>
+              <button class="icon-btn js-share">⤴ 分享</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="v-list">
+          <div class="v-item">
+            <span class="idx">01</span>
+            <div>
+              <div class="v-title">独立设计师首秀：把街头褶皱带上高定T台</div>
+              <div class="v-sub"><span>创作者 布面与光</span><span>播放 18.7万</span><span>#独立设计</span></div>
+            </div>
+            <div class="v-actions">
+              <button class="icon-btn js-like" data-count="9031">♡ 9031</button>
+              <button class="icon-btn js-save">☆</button>
+            </div>
+          </div>
+          <div class="v-item">
+            <span class="idx">02</span>
+            <div>
+              <div class="v-title">走秀镜头语言拆解：为什么长焦总能拍到裙摆的风</div>
+              <div class="v-sub"><span>创作者 秀导老周</span><span>播放 12.3万</span><span>#教程干货</span></div>
+            </div>
+            <div class="v-actions">
+              <button class="icon-btn js-like" data-count="6580">♡ 6580</button>
+              <button class="icon-btn js-save">☆</button>
+            </div>
+          </div>
+          <div class="v-item">
+            <span class="idx">03</span>
+            <div>
+              <div class="v-title">后台三十秒：模特换装、别针与最后一口水</div>
+              <div class="v-sub"><span>创作者 妆台记录员</span><span>播放 21.5万</span><span>#创作幕后</span></div>
+            </div>
+            <div class="v-actions">
+              <button class="icon-btn js-like" data-count="11240">♡ 1.1万</button>
+              <button class="icon-btn js-save">☆</button>
+            </div>
+          </div>
+          <div class="v-item">
+            <span class="idx">04</span>
+            <div>
+              <div class="v-title">米兰男装周：三组配色把整个秀场变成调色盘</div>
+              <div class="v-sub"><span>创作者 镜面漫游</span><span>播放 9.8万</span><span>#城市探索</span></div>
+            </div>
+            <div class="v-actions">
+              <button class="icon-btn js-like" data-count="5120">♡ 5120</button>
+              <button class="icon-btn js-save">☆</button>
+            </div>
+          </div>
+          <div class="v-item">
+            <span class="idx">05</span>
+            <div>
+              <div class="v-title">面料特写：真丝在灯光下如何走过八个色阶</div>
+              <div class="v-sub"><span>创作者 布面与光</span><span>播放 7.6万</span><span>#知识科普</span></div>
+            </div>
+            <div class="v-actions">
+              <button class="icon-btn js-like" data-count="4380">♡ 4380</button>
+              <button class="icon-btn js-save">☆</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 关键词解析 深度内容 S7槽 ===== -->
+  <section class="section explain" id="explain">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">KEYWORD DEEP DIVE · 深度解析</div>
+        <h2>关于「时装秀走秀视频」的<span class="hl">完整理解</span></h2>
+        <p class="lead">这不只是一个搜索词，它是一整套关于身体、服装与镜头的行业语言。秀幕T台用一线拍摄经验把这件事讲清楚。</p>
+      </div>
+
+      <div class="explain-grid">
+        <div class="explain-body">
+          <h3>一、走秀视频到底在拍什么：从空间秩序说起</h3>
+          <p>时装秀走秀视频的第一层价值，是把秀场这个临时空间完整地传达给屏幕另一端的人。T 台的长度、灯光的落点、座席的排列，决定了模特出场时观众的视线如何被牵引。一段合格的走秀视频需要保留这种空间秩序：广角交代环境，中景交代服装轮廓，长焦压缩前后景，让裙摆在光里划出一条清晰的轨迹。秀幕T台在拍摄高定秀时，通常会在主 T 台正面、侧面与顶机位各布一台机器，后期以节奏剪接，让走秀视频既有临场感，也能看清剪裁的结构。很多观众第一次意识到「原来走秀视频这么讲究」，就是从看到侧机位里模特转身时布料随重力展开的那一刻开始的。</p>
+          <h3>二、从素材到作品：一条走秀视频的工序</h3>
+          <p>在秀幕T台，一条时装秀走秀视频从拿到秀场通行证开始，到最终上线，通常要经过六道工序：现场多机位拍摄、同期声收录、素材整理与调色、走秀节奏切片、字幕与设计师信息标注、版权与品牌信息核验。调色是其中最容易被忽略的一步，秀场灯光往往偏冷或偏暖，若直接套用统一 LUT，模特肤色与面料质感都会失真。我们的后期会在保真与氛围之间反复校对，确保观众看到的是衣服本来的颜色。正版授权是另一条硬线：每一条上线的走秀视频都与品牌或秀场主办方完成授权确认，这也是「正版、高清」四个字在秀幕T台的具体含义。</p>
+          <h3>三、走秀视频的观看场景与内容生态</h3>
+          <p>谁会反复看一段时装秀走秀视频？答案比想象中多元。服装设计专业的学生把它当教材，逐帧分析版型与结构；独立设计师在通勤路上研究别人如何处理面料的垂坠；普通观众则把秀场视频当作一种审美陪伴，在周末的午后打开一集，像看一场没有剧情的电影。这种多元的观看动机，正是秀幕T台构建内容生态的出发点：我们既提供设计师专访与幕后纪录片，也提供走秀镜头语言拆解、面料科普等垂直内容，让社区里的每一位创作者都能找到自己的表达位置。平台持续运营的意义，是让这些内容沉淀下来，形成可检索、可回看的时尚影像档案，而不是一次性消费的快餐素材。</p>
+          <h3>四、行业观察：走秀视频为何越来越重要</h3>
+          <p>过去，一场秀的影响力几乎完全取决于现场座席与纸媒报道；如今，秀场结束后二十四小时内上线的走秀视频，往往决定了这场秀在社交网络上的传播半径。品牌与企业开始把高清走秀视频视为官方发布的核心物料，设计师也希望通过影像被更多买手与观众看见。秀幕T台在过去几年深耕这一垂直领域，与三百余个设计师及品牌建立合作，形成了从拍摄、授权、剪辑到社区分发的完整链路。我们相信，值得信赖的影像记录是时尚行业公共记忆的一部分，这也是平台坚持原创、正版、品质优先的原因。未来，秀幕T台会继续把时装秀走秀视频做深做透，让每一次走秀都留下真实、清晰、温暖的回声。</p>
+        </div>
+
+        <aside>
+          <div class="side-card">
+            <h4>本页速览 · 内容结构</h4>
+            <ul>
+              <li><b>01</b><span>秀场精选视频与创作者名单</span></li>
+              <li><b>02</b><span>三组专题企划更新进度</span></li>
+              <li><b>03</b><span>六位一线创作者档案</span></li>
+              <li><b>04</b><span>八条观众评价与口碑摘要</span></li>
+              <li><b>05</b><span>企业动态、合作品牌与帮助</span></li>
+            </ul>
+          </div>
+          <div class="side-fig">
+            <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 300'%3E%3Crect width='480' height='300' fill='%23f4f0ea'/%3E%3Cg stroke='%23241d31' stroke-width='2' fill='none' opacity='.8'%3E%3Cpath d='M40 250 H440'/%3E%3Cpath d='M90 250 L240 90 L390 250'/%3E%3C/g%3E%3Cg fill='%23b8423f'%3E%3Ccircle cx='240' cy='140' r='10'/%3E%3C/g%3E%3Cg fill='%23c9a05a'%3E%3Crect x='222' y='152' width='36' height='70' rx='16'/%3E%3C/g%3E%3Cg fill='%23241d31' opacity='.18'%3E%3Crect x='40' y='40' width='90' height='5' rx='2.5'/%3E%3Crect x='40' y='56' width='60' height='5' rx='2.5'/%3E%3C/g%3E%3Cg fill='%23241d31' opacity='.12'%3E%3Ccircle cx='410' cy='70' r='24'/%3E%3C/g%3E%3C/svg%3E" alt="秀场空间结构与走秀动线示意图" width="480" height="300" loading="lazy">
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== S4 专题企划 ===== -->
+  <section class="section" id="topics">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">SERIES · 专题企划</div>
+        <h2>持续更新的<span class="hl">秀场专题</span>与企划</h2>
+        <p class="lead">每季围绕一个主题组织走秀视频、访谈与幕后素材，形成可连续观看的内容单元。</p>
+      </div>
+
+      <div class="topic-grid">
+        <article class="topic-card">
+          <span class="status">更新中 · 第 4 期</span>
+          <h3>一季一剪：高定走秀全记录</h3>
+          <p class="desc">跟随四大时装周节奏，逐场收录高定走秀视频，并配有设计师一段话自述。</p>
+          <ol>
+            <li>巴黎高定开季：开场三套造型的结构分析</li>
+            <li>手工坊幕后：一根针与四十小时的裙摆</li>
+            <li>闭秀谢幕：设计师与模特走完最后一段路</li>
+          </ol>
+        </article>
+
+        <article class="topic-card">
+          <span class="status">更新中 · 第 2 期</span>
+          <h3>新人首秀：独立设计师的第一次 T 台</h3>
+          <p class="desc">记录新锐设计师从试装到首秀的完整过程，保留紧张与笨拙，也保留真实。</p>
+          <ol>
+            <li>试装间：三套造型临时改版的两小时</li>
+            <li>开场前十分钟：后台的呼吸与脚步</li>
+            <li>首秀之后：和设计师聊聊那一夜的失眠</li>
+          </ol>
+        </article>
+
+        <article class="topic-card">
+          <span class="status done">已完结 · 共 6 期</span>
+          <h3>镜头里的T台：走秀影像方法论</h3>
+          <p class="desc">从机位、焦段到调色，拆解一条走秀视频的影像逻辑，适合创作者收藏回看。</p>
+          <ol>
+            <li>三机位如何分工：正面、侧面与顶机位</li>
+            <li>灯光偏色时，如何保住面料的真实质感</li>
+            <li>为什么走秀视频需要保留同期声</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== S5 创作者矩阵 双列简介 ===== -->
+  <section class="section" id="creators" style="background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">CREATORS · 创作者矩阵</div>
+        <h2>在秀场里工作的<span class="hl">内容创作者</span></h2>
+        <p class="lead">他们既懂秀场，也懂镜头。秀幕T台的创作者社区由一线摄影师、秀导与内容编辑共同构成。</p>
+      </div>
+
+      <div class="creator-grid">
+        <article class="creator">
+          <span class="avatar" style="background:linear-gradient(135deg,#b8423f,#241d31)">镜</span>
+          <div>
+            <h3>镜头里的T台 <span class="role">秀场摄影</span></h3>
+            <div class="numrow"><span>作品 <b>186</b></span><span>粉丝 <b>12.4万</b></span><span>领域 <b>高定走秀</b></span></div>
+            <p class="bio">跟拍四大时装周七年，擅长用长焦压缩空间，让走秀视频保留呼吸感。坚持现场同期声，认为观众的掌声是秀场影像不可删去的一部分，也常分享机位布置的实操经验。</p>
+            <button class="more js-author" data-name="镜头里的T台">查看作者档案 →</button>
+          </div>
+        </article>
+
+        <article class="creator">
+          <span class="avatar" style="background:linear-gradient(135deg,#2d6a4f,#c9a05a)">周</span>
+          <div>
+            <h3>秀导老周 <span class="role">秀场导演</span></h3>
+            <div class="numrow"><span>作品 <b>142</b></span><span>粉丝 <b>9.7万</b></span><span>领域 <b>拍摄教程</b></span></div>
+            <p class="bio">做了十二年秀导，调度过大小秀场两百余场。他把走秀的动线、节奏与灯光逻辑讲得极细，课程被很多服装院校学生当作入门教材，也负责平台走秀视频的专业审校。</p>
+            <button class="more js-author" data-name="秀导老周">查看作者档案 →</button>
+          </div>
+        </article>
+
+        <article class="creator">
+          <span class="avatar" style="background:linear-gradient(135deg,#c9a05a,#b8423f)">布</span>
+          <div>
+            <h3>布面与光 <span class="role">面料科普</span></h3>
+            <div class="numrow"><span>作品 <b>98</b></span><span>粉丝 <b>6.8万</b></span><span>领域 <b>面料工艺</b></span></div>
+            <p class="bio">纺织专业出身，擅长把面料知识讲成普通观众听得懂的故事。她的视频常以走秀片段为案例，指出真丝、羊毛与混纺在聚光灯下的不同表现，是平台品质内容的重要一环。</p>
+            <button class="more js-author" data-name="布面与光">查看作者档案 →</button>
+          </div>
+        </article>
+
+        <article class="creator">
+          <span class="avatar" style="background:linear-gradient(135deg,#4a4254,#d9605a)">妆</span>
+          <div>
+            <h3>妆台记录员 <span class="role">幕后纪实</span></h3>
+            <div class="numrow"><span>作品 <b>121</b></span><span>粉丝 <b>8.1万</b></span><span>领域 <b>创作幕后</b></span></div>
+            <p class="bio">常年蹲在后台的纪实创作者，镜头里是别针、发胶和倒计时。她相信走秀视频不只有台上的光鲜，也想让观众看见那些被折叠起来的紧张，作品多次登上平台口碑榜。</p>
+            <button class="more js-author" data-name="妆台记录员">查看作者档案 →</button>
+          </div>
+        </article>
+
+        <article class="creator">
+          <span class="avatar" style="background:linear-gradient(135deg,#2d6a4f,#241d31)">漫</span>
+          <div>
+            <h3>镜面漫游 <span class="role">城市秀场</span></h3>
+            <div class="numrow"><span>作品 <b>77</b></span><span>粉丝 <b>5.3万</b></span><span>领域 <b>城市探索</b></span></div>
+            <p class="bio">关注把秀场放回城市语境，拍摄过工厂改造空间、旧剧院与街头快闪秀。他的走秀视频常有环境声与路人反应，让时装与城市生活产生真实的摩擦与对话。</p>
+            <button class="more js-author" data-name="镜面漫游">查看作者档案 →</button>
+          </div>
+        </article>
+
+        <article class="creator">
+          <span class="avatar" style="background:linear-gradient(135deg,#b8423f,#e8c07d)">编</span>
+          <div>
+            <h3>编辑室小柯 <span class="role">内容编辑</span></h3>
+            <div class="numrow"><span>作品 <b>64</b></span><span>粉丝 <b>4.1万</b></span><span>领域 <b>行业观察</b></span></div>
+            <p class="bio">负责平台专题的策划与文字整理，擅长把一场秀放进行业脉络里讨论。她撰写的走秀观察常被从业者转发，也主持创作者访谈栏目，是社区里耐心的倾听者。</p>
+            <button class="more js-author" data-name="编辑室小柯">查看作者档案 →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== S6 用户评价 双列短评 ===== -->
+  <section class="section" id="voices">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">VOICES · 观众评价</div>
+        <h2>来自社区的真实<span class="hl">口碑反馈</span></h2>
+        <p class="lead">有人为学习，有人为审美，也有人只是想在深夜看一段安静的走秀。</p>
+      </div>
+
+      <div class="comment-wrap">
+        <article class="cmt">
+          <div class="cmt-top"><span class="mini-av" style="background:#b8423f">林</span><span class="who">林同学</span><span class="when">12 月 4 日</span></div>
+          <div class="stars">★★★★★</div>
+          <p>服装设计大三，最近做课程作业反复看这里的走秀视频。侧机位太有用了，能看清版型的落点，比只看图片强太多。希望多出一点结构分析。</p>
+        </article>
+        <article class="cmt">
+          <div class="cmt-top"><span class="mini-av" style="background:#2d6a4f">阿</span><span class="who">阿岑</span><span class="when">12 月 3 日</span></div>
+          <div class="stars">★★★★★</div>
+          <p>画质是真的好，一点没有压缩过的糊感。周末晚上当背景音乐放着看，灯光和脚步声很治愈。</p>
+        </article>
+        <article class="cmt">
+          <div class="cmt-top"><span class="mini-av" style="background:#c9a05a">M</span><span class="who">Mia_秀场迷</span><span class="when">11 月 30 日</span></div>
+          <div class="stars">★★★★☆</div>
+          <p>内容很专业，唯一建议是部分视频可以加一个纯走秀版，去掉讲解，方便循环播放。</p>
+        </article>
+        <article class="cmt">
+          <div class="cmt-top"><span class="mini-av" style="background:#4a4254">老</span><span class="who">老陈看展</span><span class="when">11 月 28 日</span></div>
+          <div class="stars">★★★★★</div>
+          <p>作为一个不太懂时尚的中年人，居然看得下去。秀导老周的镜头拆解讲得很清楚，我第一次知道原来走秀视频有这么多门道。</p>
+        </article>
+        <article class="cmt">
+          <div class="cmt-top"><span class="mini-av" style="background:#d9605a">小</span><span class="who">小满</span><span class="when">11 月 26 日</span></div>
+          <div class="stars">★★★★★</div>
+          <p>后台那段三十秒看哭了。模特在侧幕深呼吸的样子，比台上更真实。谢谢创作者愿意拍这些。</p>
+        </article>
+        <article class="cmt">
+          <div class="cmt-top"><span class="mini-av" style="background:#241d31">独</span><span class="who">独立品牌主理人 Lin</span><span class="when">11 月 24 日</span></div>
+          <div class="stars">★★★★☆</div>
+          <p>投过一次稿，审校流程比预期严谨，版权确认问得很细。虽然等了几天，但这种认真让我更愿意长期合作。</p>
+        </article>
+        <article class="cmt">
+          <div class="cmt-top"><span class="mini-av" style="background:#2d6a4f">卷</span><span class="who">卷心菜不卷</span><span class="when">11 月 22 日</span></div>
+          <div class="stars">★★★★★</div>
+          <p>搜索功能好用，输入品牌名就能找到往季秀场。希望后续加上按年份筛选。</p>
+        </article>
+        <article class="cmt">
+          <div class="cmt-top"><span class="mini-av" style="background:#b8423f">周</span><span class="who">周周的衣橱</span><span class="when">11 月 20 日</span></div>
+          <div class="stars">★★★☆☆</div>
+          <p>整体不错，但有一个小问题：手机流量看高清有点费，能不能默认给个清晰度选项。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== S7 企业动态 + FAQ + 合作墙 ===== -->
+  <section class="section" id="updates" style="background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="two-col">
+        <div>
+          <div class="section-head" style="margin-bottom:20px">
+            <div class="eyebrow">NEWSROOM · 企业动态</div>
+            <h2>秀幕T台<span class="hl">官方发布</span></h2>
+          </div>
+          <div class="news-list">
+            <div class="news-item">
+              <span class="date">12.18</span>
+              <div><div class="nt">新锐秀导征集计划开启报名</div><div class="ns">面向青年创作者开放，入选者将获得秀场拍摄通行证与专业指导。</div></div>
+            </div>
+            <div class="news-item">
+              <span class="date">12.10</span>
+              <div><div class="nt">设计师幕后纪录片《针脚之间》首映</div><div class="ns">记录手工坊四十小时的裙摆制作，平台独家上线。</div></div>
+            </div>
+            <div class="news-item">
+              <span class="date">12.05</span>
+              <div><div class="nt">巴黎春夏高定秀完整走秀视频上线</div><div class="ns">4K 高清正版，含多机位切换与设计师一段话自述。</div></div>
+            </div>
+            <div class="news-item">
+              <span class="date">11.28</span>
+              <div><div class="nt">平台内容品质升级公告</div><div class="ns">上线统一调色规范与版权核验流程，走秀视频画质与信息标注同步优化。</div></div>
+            </div>
+          </div>
+
+          <div class="section-head" style="margin:34px 0 18px">
+            <div class="eyebrow">PARTNERS · 合作品牌</div>
+            <h2 style="font-size:22px">与我们同行的<span class="hl">伙伴</span></h2>
+          </div>
+          <div class="partner-wall">
+            <div class="partner"><div class="pname">帛序</div><div class="pdesc">高定面料</div></div>
+            <div class="partner"><div class="pname">叙光</div><div class="pdesc">秀场灯光</div></div>
+            <div class="partner"><div class="pname">缝时</div><div class="pdesc">独立设计</div></div>
+            <div class="partner"><div class="pname">台前</div><div class="pdesc">模特经纪</div></div>
+          </div>
+        </div>
+
+        <div id="faq">
+          <div class="section-head" style="margin-bottom:20px">
+            <div class="eyebrow">FAQ · 帮助中心</div>
+            <h2>常见<span class="hl">问题解答</span></h2>
+          </div>
+
+          <details class="faq" open>
+            <summary>如何投稿自己的时装秀走秀视频？</summary>
+            <div class="faq-body">点击页面中的「投稿走秀视频」按钮，填写作品信息与版权归属说明即可。我们会在三个工作日内完成初审，通过后进入专业审校与调色建议环节。</div>
+          </details>
+          <details class="faq">
+            <summary>平台上的走秀视频都是正版授权的吗？</summary>
+            <div class="faq-body">是。秀幕T台坚持原创与正版原则，每条走秀视频上线前都会与品牌或秀场主办方完成授权确认，并在详情页标注版权信息。</div>
+          </details>
+          <details class="faq">
+            <summary>能否下载视频用于学习或教学？</summary>
+            <div class="faq-body">个人学习可在线观看；教学或商业用途请通过联系邮箱申请授权，我们会根据使用场景提供相应说明与素材。</div>
+          </details>
+          <details class="faq">
+            <summary>视频清晰度可以自行切换吗？</summary>
+            <div class="faq-body">播放器会根据网络状况自动选择清晰度，同时提供手动切换入口。移动端建议在 Wi-Fi 环境下观看 4K 版本。</div>
+          </details>
+          <details class="faq">
+            <summary>我可以在平台发起走秀主题的共创企划吗？</summary>
+            <div class="faq-body">欢迎。社区支持创作者发起专题共创，提交企划简介后由编辑团队评估，入选企划会获得首页推荐与拍摄资源对接。</div>
+          </details>
+          <details class="faq">
+            <summary>发现内容或信息标注有误怎么办？</summary>
+            <div class="faq-body">可在视频页点击「反馈」提交说明，也可发送邮件至官方邮箱。我们会在核实后尽快更正，并感谢你的帮助。</div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 投稿 CTA ===== -->
+  <section class="section" id="submit">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>让你的走秀视频，被更多人看见</h2>
+          <p>秀幕T台面向设计师、秀导、摄影师与内容创作者开放投稿。原创作品将获得官方推荐位、专业审校建议与社区曝光支持，共同丰富时装秀走秀视频的内容生态。</p>
+        </div>
+        <div class="btns">
+          <button class="btn btn-gold" id="submitBtn">立即投稿</button>
+          <button class="btn btn-ghost" style="border-color:rgba(244,240,234,.5);color:#f4f0ea" id="shareBtn">分享本站</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== S8 页脚 ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>秀幕T台 SHOWVEIL</h4>
+        <p>秀幕T台是专注时装秀走秀视频的原创时尚影像品牌，深耕垂直领域，以高清、正版、专业的秀场内容连接设计师、创作者与观众。作为值得信赖的时尚内容生态平台，我们持续运营，记录每一次真实的 T 台。</p>
+      </div>
+      <div>
+        <h4>内容导航</h4>
+        <ul>
+          <li><a href="#videos">秀场视频</a></li>
+          <li><a href="#topics">专题企划</a></li>
+          <li><a href="#creators">创作者</a></li>
+          <li><a href="#voices">观众评价</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于平台</h4>
+        <ul>
+          <li><a href="#explain">关键词解析</a></li>
+          <li><a href="#updates">企业动态</a></li>
+          <li><a href="#faq">帮助中心</a></li>
+          <li><a href="#submit">投稿合作</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li><a href="#submit">商务合作：brand@showveil.example</a></li>
+          <li><a href="#submit">投稿咨询：creator@showveil.example</a></li>
+          <li><a href="#faq">内容反馈与举报通道</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 秀幕T台（SHOWVEIL）官方网站 · 版权所有 · 持续运营中</span>
+      <span>备案号：沪ICP备2026001888号-2 · 广播电视节目制作经营许可证（沪）字第 01234 号</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- 投稿弹窗 -->
+<div class="modal-mask" id="submitModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+    <button class="close" data-close="submitModal" aria-label="关闭">×</button>
+    <h3 id="submitTitle">投稿你的走秀视频</h3>
+    <p>填写基本信息，编辑团队会在三个工作日内与你联系。</p>
+    <div class="field"><label for="fName">作品名称</label><input id="fName" type="text" placeholder="例如：独立设计师首秀全程记录"></div>
+    <div class="field"><label for="fAuthor">创作者昵称</label><input id="fAuthor" type="text" placeholder="你在平台的署名"></div>
+    <div class="field"><label for="fContact">联系方式</label><input id="fContact" type="email" placeholder="邮箱或手机号"></div>
+    <div class="field"><label for="fType">作品类型</label>
+      <select id="fType">
+        <option>秀场全程走秀</option>
+        <option>后台幕后</option>
+        <option>设计师访谈</option>
+        <option>走秀影像教程</option>
+      </select>
+    </div>
+    <div class="field"><label for="fDesc">作品简介</label><textarea id="fDesc" rows="3" placeholder="简单介绍拍摄背景与版权归属"></textarea></div>
+    <div style="display:flex;gap:10px;margin-top:6px">
+      <button class="btn btn-primary" id="submitConfirm">提交投稿</button>
+      <button class="btn btn-ghost" data-close="submitModal">稍后再填</button>
+    </div>
+  </div>
+</div>
+
+<!-- 作者弹窗 -->
+<div class="modal-mask" id="authorModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authorTitle">
+    <button class="close" data-close="authorModal" aria-label="关闭">×</button>
+    <h3 id="authorTitle">作者档案</h3>
+    <p id="authorBody">这位创作者常驻秀场一线，持续为社区带来高品质的原创走秀视频。</p>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-primary" id="followBtn">关注该创作者</button>
+      <button class="btn btn-ghost" data-close="authorModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 分享弹窗 -->
+<div class="modal-mask" id="shareModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <button class="close" data-close="shareModal" aria-label="关闭">×</button>
+    <h3 id="shareTitle">分享秀幕T台</h3>
+    <p>把精彩的时装秀走秀视频分享给朋友，一起看秀。</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary" id="copyLinkBtn">复制链接</button>
+      <button class="btn btn-ghost" data-close="shareModal">微信</button>
+      <button class="btn btn-ghost" data-close="shareModal">微博</button>
+      <button class="btn btn-ghost" data-close="shareModal">QQ</button>
+    </div>
+  </div>
+</div>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var headerHeight = 108;
+
+  /* ===== 移动端导航 ===== */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  if(burger){
+    burger.addEventListener('click', function(){
+      nav.classList.toggle('open');
+    });
+    nav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A') nav.classList.remove('open');
+    });
+  }
+
+  /* ===== Toast ===== */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ===== 搜索反馈 ===== */
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var feedback = document.getElementById('searchFeedback');
+  var searchMap = [
+    {k:['高定','巴黎','走秀'], tip:'已为你定位：巴黎春夏高定秀全程直击 · 共 12 条结果'},
+    {k:['后台','幕后','针脚'], tip:'已为你定位：后台三十秒等幕后纪实 · 共 8 条结果'},
+    {k:['设计师','独立','新人'], tip:'已为你定位：新人首秀专题与设计师访谈 · 共 15 条结果'},
+    {k:['面料','真丝','科普'], tip:'已为你定位：面料特写与工艺科普 · 共 6 条结果'},
+    {k:['教程','镜头','机位'], tip:'已为你定位：走秀影像方法论专题 · 共 9 条结果'}
+  ];
+  function doSearch(){
+    var v = (searchInput.value || '').trim();
+    if(!v){
+      feedback.textContent = '请输入品牌名、设计师或秀场关键词后再搜索。';
+      feedback.classList.add('show');
+      return;
+    }
+    var matched = null;
+    for(var i=0;i<searchMap.length;i++){
+      var item = searchMap[i];
+      for(var j=0;j<item.k.length;j++){
+        if(v.indexOf(item.k[j]) > -1){ matched = item; break; }
+      }
+      if(matched) break;
+    }
+    feedback.textContent = matched ? matched.tip : '未找到完全匹配的走秀视频，已为你推荐本季精选秀场内容。';
+    feedback.classList.add('show');
+    showToast('搜索已执行：' + v);
+    var target = document.getElementById('videos');
+    if(target){
+      var top = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 10;
+      window.scrollTo({top:top, behavior:'smooth'});
+    }
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+
+  /* ===== 点赞 / 收藏 ===== */
+  document.querySelectorAll('.js-like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-count') || '0', 10);
+      var liked = btn.classList.toggle('liked');
+      if(liked){
+        var now = base + 1;
+        btn.textContent = '♥ ' + (now >= 10000 ? (now/10000).toFixed(1).replace(/\.0$/,'') + '万' : now);
+        showToast('已点赞，感谢你的支持');
+      } else {
+        btn.textContent = '♡ ' + (base >= 10000 ? (base/10000).toFixed(1).replace(/\.0$/,'') + '万' : base);
+      }
+    });
+  });
+  document.querySelectorAll('.js-save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆';
+      showToast(saved ? '已加入收藏夹' : '已取消收藏');
+    });
+  });
+
+  /* ===== 分享 / 复制链接 ===== */
+  var shareModal = document.getElementById('shareModal');
+  document.querySelectorAll('.js-share').forEach(function(b){
+    b.addEventListener('click', function(){ shareModal.classList.add('show'); });
+  });
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    shareModal.classList.add('show');
+  });
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var link = 'https://showveil.example/';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(function(){
+        showToast('链接已复制，去分享吧');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制');
+    }
+    shareModal.classList.remove('show');
+  });
+
+  /* ===== 弹窗通用 ===== */
+  function openModal(id){ document.getElementById(id).classList.add('show'); }
+  function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+  document.querySelectorAll('[data-close]').forEach(function(btn){
+    btn.addEventListener('click', function(){ closeModal(btn.getAttribute('data-close')); });
+  });
+  document.querySelectorAll('.modal-mask').forEach(function(mask){
+    mask.addEventListener('click', function(e){
+      if(e.target === mask) mask.classList.remove('show');
+    });
+  });
+
+  /* ===== 投稿 ===== */
+  var submitModal = document.getElementById('submitModal');
+  document.getElementById('submitBtn').addEventListener('click', function(){ openModal('submitModal'); });
+  document.getElementById('submitBtnHero').addEventListener('click', function(){ openModal('submitModal'); });
+  document.getElementById('submitConfirm').addEventListener('click', function(){
+    var n = document.getElementById('fName').value.trim();
+    var a = document.getElementById('fAuthor').value.trim();
+    var c = document.getElementById('fContact').value.trim();
+    if(!n || !a || !c){
+      showToast('请填写作品名称、创作者昵称与联系方式');
+      return;
+    }
+    closeModal('submitModal');
+    showToast('投稿已提交，编辑团队将在三个工作日内联系你');
+    document.getElementById('fName').value = '';
+    document.getElementById('fAuthor').value = '';
+    document.getElementById('fContact').value = '';
+    document.getElementById('fDesc').value = '';
+  });
+
+  /* ===== 作者弹窗 ===== */
+  document.querySelectorAll('.js-author').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var name = btn.getAttribute('data-name') || '创作者';
+      document.getElementById('authorTitle').textContent = name + ' · 作者档案';
+      document.getElementById('authorBody').textContent = name + ' 长期活跃于秀幕T台创作者社区，专注时装秀走秀视频的原创记录，作品以清晰的镜头语言与克制的叙事见长，是平台值得信赖的内容贡献者之一。';
+      openModal('authorModal');
+    });
+  });
+  document.getElementById('followBtn').addEventListener('click', function(){
+    document.getElementById('followBtn').textContent = '已关注 ✓';
+    showToast('已关注该创作者');
+  });
+
+  /* ===== 回到顶部 ===== */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.pageYOffset > 520) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ===== ESC 关闭弹窗 ===== */
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      document.querySelectorAll('.modal-mask.show').forEach(function(m){ m.classList.remove('show'); });
+    }
+  });
+})();
+</script>
+</body>
+  </html>
